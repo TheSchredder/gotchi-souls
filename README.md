@@ -16,7 +16,8 @@ Du bist ein Gott, der einem gefallenen Ritter neues Leben geschenkt hat. Du pfle
 
 - Der Ritter lebt in Echtzeit weiter, auch wenn das Spiel zu ist (bis zu 24 Stunden werden nachgerechnet).
 - 1–2 Mal pro Tag zieht er in ein anderes Gebiet. Jedes Gebiet hat eine eigene Gefahr (Goblin-Begegnungen).
-- Jeden Tag um 21:00 Uhr kommt der Boss. Er lässt immer ein Item fallen.
+- Jeden Tag um 21:00 Uhr kommt der Boss. Eine Stunde vorher (20:00) warnt eine Benachrichtigung „Ein Boss ist in der Nähe“. Er lässt immer ein Item fallen.
+- Kämpfe laufen automatisch ohne Eingabe. Der Spieler pflegt und heilt nur.
 - Items sind selten. Der Rucksack hat nur 4 Plätze, dazu je ein Platz für Waffe und Rüstung.
 - Manchmal taucht ein Händler auf (kaufen und verkaufen).
 - Stirbt der Ritter, kann man ihm ein neues Leben schenken. Rucksack und Ausrüstung sind dann weg, Gold bleibt.

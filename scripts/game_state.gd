@@ -30,6 +30,7 @@ const STARVING_HP_LOSS := 0.1   # pro Minute bei leerem Magen
 
 # Welt
 const BOSS_HOUR := 21                 # Boss kommt jeden Tag um 21:00 Uhr
+const BOSS_WARNING_SECONDS := 60 * 60 # so lange vorher kommt die Warnung "Boss in der Nähe"
 const AREA_CHANGE_FROM_HOUR := 7      # 1–2 Gebietswechsel zwischen 7 und 20 Uhr
 const AREA_CHANGE_TO_HOUR := 20
 const ITEM_FIND_CHANCE_PER_HOUR := 0.03
@@ -62,6 +63,7 @@ var log_entries: Array = []   # [{ "t": unix, "text": "..." }], neueste zuerst
 var born_at := 0.0
 var last_update := 0.0
 var last_boss_day := ""       # Tag des letzten Boss-Kampfs (damit er nur einmal kommt)
+var last_warning_day := ""    # Tag der letzten Boss-Warnung
 var log_seen := 0.0           # bis wann der Spieler das Tagebuch gelesen hat
 var time_offset := 0.0        # Testmodus: so viele Sekunden läuft die Spieluhr voraus
 
@@ -157,6 +159,9 @@ func _world_step(t0: float, t1: float) -> void:
 			change_area(t1)
 	var boss_time := _local_day_start(t1) + BOSS_HOUR * 3600.0
 	var day := _day_key(t1)
+	var warn_time := boss_time - BOSS_WARNING_SECONDS
+	if warn_time > t0 and warn_time <= t1 and last_warning_day != day and last_boss_day != day:
+		boss_warning(t1)
 	if boss_time > t0 and boss_time <= t1 and last_boss_day != day:
 		last_boss_day = day
 		fight("boss", t1)
@@ -178,6 +183,23 @@ func _world_step(t0: float, t1: float) -> void:
 		find_item(t1)
 	elif merchant_until == 0.0 and randf() < MERCHANT_CHANCE_PER_HOUR * hours:
 		summon_merchant(t1)
+
+
+## Warnung: Der Boss ist in der Nähe (kommt um BOSS_HOUR Uhr).
+func boss_warning(t: float = -1.0) -> void:
+	if t < 0.0:
+		t = _now()
+	last_warning_day = _day_key(t)
+	add_log("Ein Boss ist in der Nähe! Er kommt um %d:00 Uhr. Heile und stärke deinen Ritter." % BOSS_HOUR, t, true)
+	_emit({"type": "boss_warning"})
+
+
+## Ist gerade eine Boss-Warnung aktiv (zwischen Warnung und Boss)?
+func boss_near() -> bool:
+	var now := _now()
+	var boss_time := _local_day_start(now) + BOSS_HOUR * 3600.0
+	var day := _day_key(now)
+	return now >= boss_time - BOSS_WARNING_SECONDS and now < boss_time and last_boss_day != day
 
 
 func change_area(t: float = -1.0) -> void:
@@ -503,7 +525,7 @@ func buy_item(stock_index: int) -> String:
 
 # --- Tagebuch ---------------------------------------------------------------
 
-func add_log(text: String, t: float = -1.0) -> void:
+func add_log(text: String, t: float = -1.0, important := false) -> void:
 	if t < 0.0:
 		t = _now()
 	# Nach Zeit sortiert einfügen (neueste zuerst)
@@ -515,7 +537,7 @@ func add_log(text: String, t: float = -1.0) -> void:
 		log_entries.resize(LOG_SIZE)
 	if not _live:
 		unread_events += 1
-	Notifier.notify(pet_name, text)
+	Notifier.notify(pet_name, text, important)
 
 
 func count_new_log() -> int:
@@ -572,6 +594,13 @@ func debug_fight(enemy_id: String) -> void:
 		return
 	_live = true
 	fight(enemy_id)
+	_live = false
+	save_game()
+
+
+func debug_boss_warning() -> void:
+	_live = true
+	boss_warning()
 	_live = false
 	save_game()
 
@@ -662,7 +691,7 @@ func save_game() -> void:
 		"inventory": inventory, "weapon": weapon, "armor": armor,
 		"merchant_until": merchant_until, "merchant_stock": merchant_stock,
 		"log": log_entries, "born_at": born_at, "last_update": last_update,
-		"last_boss_day": last_boss_day, "log_seen": log_seen, "time_offset": time_offset,
+		"last_boss_day": last_boss_day, "last_warning_day": last_warning_day, "log_seen": log_seen, "time_offset": time_offset,
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
@@ -704,6 +733,7 @@ func load_game() -> void:
 	born_at = float(data.get("born_at", _now()))
 	last_update = float(data.get("last_update", _now()))
 	last_boss_day = str(data.get("last_boss_day", ""))
+	last_warning_day = str(data.get("last_warning_day", ""))
 	log_seen = float(data.get("log_seen", last_update))
 	time_offset = float(data.get("time_offset", 0.0))
 

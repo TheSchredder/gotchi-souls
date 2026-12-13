@@ -22,6 +22,7 @@ var _shown_area := ""
 var _title: Label
 var _info: Label
 var _gear_info: Label
+var _warning: Label
 var _bars := {}
 var _bar_values := {}
 var _pet: PetView
@@ -125,6 +126,14 @@ func _build_ui() -> void:
 	_gear_info.add_theme_font_size_override("font_size", 24)
 	_gear_info.add_theme_color_override("font_color", GOLD_COLOR)
 	root.add_child(_gear_info)
+
+	_warning = Label.new()
+	_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_warning.add_theme_font_size_override("font_size", 28)
+	_warning.add_theme_color_override("font_color", Color(1.0, 0.35, 0.3))
+	_warning.text = "Ein Boss ist in der Nähe! Er kommt um %d:00 Uhr." % Game.BOSS_HOUR
+	_warning.visible = false
+	root.add_child(_warning)
 
 	# Werte
 	var stats := VBoxContainer.new()
@@ -279,6 +288,9 @@ func _refresh() -> void:
 	_info.text = "%s  ·  Alter %s" % [Areas.display_name(Game.area), Game.get_age_text()]
 	_gear_info.text = "Gold %d  ·  Angriff %d  ·  Verteidigung %d" % [Game.gold, Game.get_attack(), Game.get_defense()]
 
+	_warning.visible = Game.boss_near() and Game.alive
+	if _warning.visible:
+		_warning.modulate.a = 0.6 + 0.4 * absf(sin(Time.get_ticks_msec() / 400.0))
 	var condition := Game.get_condition()
 	_pet.condition = "ok" if _pet.is_fighting() and condition == "dead" else condition
 	_pet.show_merchant = Game.merchant_here()
@@ -323,6 +335,8 @@ func _on_event(event: Dictionary) -> void:
 			_say("Ich ziehe weiter... %s." % Areas.display_name(Game.area))
 		"merchant":
 			_say("Ein Händler ist aufgetaucht!")
+		"boss_warning":
+			_say("Mein Gott... ich spüre etwas Großes. Ein Boss ist in der Nähe!", 4.0)
 		"item":
 			var full := not Game.inventory.has(event["item"])
 			_say("Gefunden: %s%s" % [Items.display_name(event["item"]), " (kein Platz!)" if full else ""])
@@ -639,7 +653,7 @@ func _render_test() -> void:
 		["Item finden", _t_item], ["+50 Gold", _t_gold],
 		["1 Std vorspulen", _t_skip1], ["8 Std vorspulen", _t_skip8],
 		["Alles auffüllen", _t_restore], ["Benachrichtigungen erlauben", _t_notify],
-		["Spielstand löschen", _t_reset],
+		["Boss-Warnung", _t_warning], ["Spielstand löschen", _t_reset],
 	]
 	for i in range(0, actions.size(), 2):
 		var row := _action_row()
@@ -660,6 +674,12 @@ func _t_goblin() -> String:
 func _t_boss() -> String:
 	_close_panel()
 	Game.debug_fight("boss")
+	return ""
+
+
+func _t_warning() -> String:
+	_close_panel()
+	Game.debug_boss_warning()
 	return ""
 
 

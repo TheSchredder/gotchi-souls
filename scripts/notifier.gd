@@ -27,7 +27,7 @@ func request_permission() -> void:
 		JavaScriptBridge.eval("Notification.requestPermission()", true)
 
 
-func notify(title: String, text: String) -> void:
+func notify(title: String, text: String, important := false) -> void:
 	if not enabled or not is_supported():
 		return
 	if permission() != "granted":
@@ -35,5 +35,7 @@ func notify(title: String, text: String) -> void:
 	# Nur benachrichtigen, wenn der Spieler gerade nicht hinschaut
 	if not bool(JavaScriptBridge.eval("document.hidden", true)):
 		return
-	var js := "new Notification(%s, {body: %s, icon: 'index.icon.png'})" % [JSON.stringify(title), JSON.stringify(text)]
+	var tag := "'boss'" if important else "undefined"
+	var js := "new Notification(%s, {body: %s, icon: 'index.icon.png', tag: %s, requireInteraction: %s})" % [
+		JSON.stringify(title), JSON.stringify(text), tag, "true" if important else "false"]
 	JavaScriptBridge.eval(js, true)
