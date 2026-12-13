@@ -55,3 +55,8 @@ Beim Reinschauen findet man ihn in wechselnden Situationen, z.B.:
 - Der Ritter wechselt **1–2 Mal pro Tag** das Gebiet .
 - Jedes Gebiet hat eine **eigene Chance auf Gegner-Begegnungen**.
 - Der **Boss kommt immer am Ende des Tages**, vorerst um **21:00 Uhr** (Ortszeit des Spielers).
+
+## Permadeath (umgesetzt)
+- Stirbt der Ritter, ist er für immer tot. Ein **neuer Ritter** wird erweckt, alles beginnt von vorn.
+- Kämpfe laufen **ohne Eingabe** des Spielers, man pflegt und heilt nur.
+- Vor dem Boss (20:00) kommt eine **Warnung**: „Ein Boss ist in der Nähe“.

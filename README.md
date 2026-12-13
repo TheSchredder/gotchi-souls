@@ -20,7 +20,7 @@ Du bist ein Gott, der einem gefallenen Ritter neues Leben geschenkt hat. Du pfle
 - Kämpfe laufen automatisch ohne Eingabe. Der Spieler pflegt und heilt nur.
 - Items sind selten. Der Rucksack hat nur 4 Plätze, dazu je ein Platz für Waffe und Rüstung.
 - Manchmal taucht ein Händler auf (kaufen und verkaufen).
-- Stirbt der Ritter, kann man ihm ein neues Leben schenken. Rucksack und Ausrüstung sind dann weg, Gold bleibt.
+- **Permadeath:** Stirbt der Ritter, ist er für immer weg. Man erweckt einen neuen Ritter und alles beginnt von vorn (auch Gold). Nur die Zahl der Ritter wird mitgezählt.
 - Oben rechts gibt es einen **Testmodus**, um Kämpfe, Boss, Gebietswechsel, Händler usw. sofort auszulösen.
 
 ## Aufbau

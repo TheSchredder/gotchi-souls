@@ -173,7 +173,7 @@ func _build_ui() -> void:
 	_btn_feed = _add_button(row1, "Füttern", func(): _act(Game.feed()), 110)
 	_btn_play = _add_button(row1, "Trainieren", _on_play, 110)
 	_btn_sleep = _add_button(row1, "Schlafen", func(): _act(Game.toggle_sleep()), 110)
-	_btn_revive = _add_button(row1, "Neues Leben schenken", _on_revive, 110)
+	_btn_revive = _add_button(row1, "Neuen Ritter erwecken", _on_revive, 110)
 
 	# Knöpfe: Rucksack, Tagebuch, Händler
 	var row2 := HBoxContainer.new()
@@ -283,8 +283,7 @@ func _refresh() -> void:
 		_shown_area = Game.area
 		_bg.texture = Areas.texture(Game.area)
 
-	var lives_text := "" if Game.lives <= 1 else " (%d. Leben)" % Game.lives
-	_title.text = Game.pet_name + lives_text
+	_title.text = Game.pet_name if Game.lives <= 1 else "%d. %s" % [Game.lives, Game.pet_name]
 	_info.text = "%s  ·  Alter %s" % [Areas.display_name(Game.area), Game.get_age_text()]
 	_gear_info.text = "Gold %d  ·  Angriff %d  ·  Verteidigung %d" % [Game.gold, Game.get_attack(), Game.get_defense()]
 
@@ -349,7 +348,7 @@ func _on_fight_finished(result: Dictionary) -> void:
 			text += "\nBeute: %s" % Items.display_name(result["item"])
 		_say(text, 3.5)
 	else:
-		_say("Dein Ritter ist gefallen...", 4.0)
+		_say("Dein Ritter ist für immer gefallen...", 4.0)
 
 
 func _on_play() -> void:
@@ -365,7 +364,7 @@ func _on_play() -> void:
 func _on_revive() -> void:
 	Game.revive()
 	_pet.bounce()
-	_say("Ich... lebe wieder?")
+	_say("Wer... hat mich geweckt?")
 
 
 func _act(message: String) -> void:

@@ -307,18 +307,20 @@ func _die(reason: String, t: float = -1.0) -> void:
 	save_game()
 
 
-## Neues Leben schenken. Ausrüstung und Rucksack sind verloren, Gold bleibt.
+## Permadeath: Der alte Ritter ist für immer tot. Ein neuer Ritter wird erweckt,
+## alles beginnt von vorn (auch Gold). Nur die Zahl der Ritter wird mitgezählt.
 func revive() -> void:
-	alive = true
-	lives += 1
-	hp = MAX_VALUE
-	hunger = 80.0
-	mood = 60.0
-	energy = 80.0
-	inventory.clear()
-	weapon = ""
-	armor = ""
-	add_log("Du hast %s ein neues Leben geschenkt (%d. Leben)." % [pet_name, lives])
+	var number := lives + 1
+	var last_words := ""
+	if not log_entries.is_empty():
+		last_words = str(log_entries[0]["text"])
+	reset()
+	lives = number
+	log_entries.clear()
+	if last_words != "":
+		add_log("Sein Vorgänger: " + last_words)
+	add_log("Du hast den %d. Ritter auf dem Schlachtfeld erweckt." % lives)
+	log_seen = _now()
 	_changed()
 
 
