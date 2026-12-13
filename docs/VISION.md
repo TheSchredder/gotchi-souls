@@ -55,4 +55,4 @@ Beim Reinschauen findet man ihn in wechselnden Situationen, z.B.:
 ## Tagesablauf & Gebiete (noch nicht umsetzen)
 - Der Ritter wechselt **1–2 Mal pro Tag** das Gebiet (ersetzt später die jetzige Regel „40 % Chance bei jedem Öffnen“).
 - Jedes Gebiet hat eine **eigene Chance auf Gegner-Begegnungen**.
-- Der **Boss kommt immer am Ende des Tages**.
+- Der **Boss kommt immer am Ende des Tages**, vorerst um **21:00 Uhr** (Ortszeit des Spielers).
