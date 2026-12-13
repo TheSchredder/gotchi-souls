@@ -13,9 +13,11 @@ const BAR_COLORS := {
 	"energy": Color(0.45, 0.85, 1.0),
 }
 
-var _bg: ColorRect
+var _bg: TextureRect
+var _shade: ColorRect
 var _title: Label
 var _age: Label
+var _area_label: Label
 var _bars := {}
 var _bar_values := {}
 var _pet: PetView
@@ -41,11 +43,27 @@ func _process(_delta: float) -> void:
 # --- Aufbau -----------------------------------------------------------------
 
 func _build_ui() -> void:
-	_bg = ColorRect.new()
-	_bg.color = BG_DAY
+	var base := ColorRect.new()
+	base.color = BG_DAY
+	base.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(base)
+
+	# Hintergrundbild des aktuellen Gebiets, füllt den Bildschirm (Ränder werden abgeschnitten)
+	_bg = TextureRect.new()
+	_bg.texture = Areas.texture(Game.area)
+	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bg)
+
+	# Abdunkelung, damit Text lesbar bleibt (nachts dunkler)
+	_shade = ColorRect.new()
+	_shade.color = Color(BG_NIGHT, 0.35)
+	_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_shade)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -69,8 +87,13 @@ func _build_ui() -> void:
 	_age = Label.new()
 	_age.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_age.add_theme_font_size_override("font_size", 26)
-	_age.modulate = Color(1, 1, 1, 0.6)
+	_age.modulate = Color(1, 1, 1, 0.75)
 	root.add_child(_age)
+
+	_area_label = Label.new()
+	_area_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_area_label.add_theme_font_size_override("font_size", 30)
+	root.add_child(_area_label)
 
 	# Werte
 	var stats := VBoxContainer.new()
@@ -158,6 +181,8 @@ func _make_theme() -> Theme:
 	var t := Theme.new()
 	t.default_font_size = 32
 	t.set_color("font_color", "Label", TEXT_COLOR)
+	t.set_color("font_outline_color", "Label", Color(0, 0, 0, 0.85))
+	t.set_constant("outline_size", "Label", 8)
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		var sb := StyleBoxFlat.new()
 		sb.set_corner_radius_all(28)
@@ -191,7 +216,8 @@ func _refresh() -> void:
 	_btn_feed.disabled = Game.sleeping
 	_btn_play.disabled = Game.sleeping
 	_btn_sleep.text = "Aufwecken" if Game.sleeping else "Schlafen"
-	_bg.color = _bg.color.lerp(BG_NIGHT if Game.sleeping else BG_DAY, 0.08)
+	_area_label.text = "Ort: " + Areas.display_name(Game.area)
+	_shade.color.a = lerpf(_shade.color.a, 0.7 if Game.sleeping else 0.35, 0.08)
 
 
 func _act(message: String) -> void:

@@ -22,6 +22,7 @@ var hunger := 80.0   # 100 = satt, 0 = am Verhungern
 var mood := 80.0
 var energy := 80.0
 var sleeping := false
+var area := ""
 var born_at := 0.0
 var last_update := 0.0
 ## Text, der beim Start einmal angezeigt wird (z.B. was in der Abwesenheit passiert ist).
@@ -138,6 +139,7 @@ func reset() -> void:
 	mood = 80.0
 	energy = 80.0
 	sleeping = false
+	area = Areas.random_id()
 	born_at = _now()
 	last_update = born_at
 	save_game()
@@ -179,6 +181,7 @@ func save_game() -> void:
 		"mood": mood,
 		"energy": energy,
 		"sleeping": sleeping,
+		"area": area,
 		"born_at": born_at,
 		"last_update": last_update,
 	}
@@ -203,6 +206,7 @@ func load_game() -> void:
 	mood = float(data.get("mood", mood))
 	energy = float(data.get("energy", energy))
 	sleeping = bool(data.get("sleeping", false))
+	area = str(data.get("area", ""))
 	born_at = float(data.get("born_at", _now()))
 	last_update = float(data.get("last_update", _now()))
 	var away := _now() - last_update
@@ -212,6 +216,13 @@ func load_game() -> void:
 		welcome_message = "Da bist du ja wieder!"
 	else:
 		welcome_message = "Hallo!"
+	# Manchmal ist die Seele weitergezogen, während das Spiel zu war.
+	if not Areas.LIST.has(area):
+		area = Areas.random_id()
+	elif randf() < Areas.CHANGE_CHANCE:
+		area = Areas.random_id(area)
+		welcome_message = "Ich bin weitergezogen..."
+	save_game()
 
 
 func _now() -> float:
