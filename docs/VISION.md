@@ -35,3 +35,10 @@ Beim Reinschauen findet man ihn in wechselnden Situationen, z.B.:
   Text, Entscheidungen/Eingriffe, Folgen.
 - **Tagebuch/Log** „Was ist passiert, während du weg warst“.
 - **Tod & Neubeginn** mit etwas, das man behält (Wissen, Gunst des Gottes, …).
+
+## Gegner, Items & Händler (Assets da, noch nicht umsetzen)
+- **Goblins** tauchen ab und an als Gegner auf (Goblin-Sprite-Sheet vorhanden).
+- **Items**, die der Ritter finden kann (Item-Icon-Sheet vorhanden).
+- Goblins können beim Besiegen **Items fallen lassen**.
+- Manchmal erscheint ein **Händler**, der Items **kauft und verkauft**.
+- Erst umsetzen, wenn valle das Go gibt.
