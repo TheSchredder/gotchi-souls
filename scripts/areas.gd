@@ -1,5 +1,5 @@
 class_name Areas
-## Gebiete, in denen sich die Seele aufhalten kann.
+## Gebiete, in denen sich der Ritter aufhalten kann.
 ## Neues Gebiet: Bild nach assets/backgrounds/ legen und hier eintragen.
 
 const LIST := {

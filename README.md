@@ -1,7 +1,7 @@
 # Gotchi Souls
 
 Ein kleines Tamagotchi-Spiel für das Handy, gebaut mit Godot 4.8.
-Du pflegst eine kleine Seele: füttern, spielen, schlafen legen.
+Du bist ein Gott, der einem gefallenen Ritter neues Leben geschenkt hat. Du pflegst ihn: füttern, trainieren, schlafen legen.
 
 **Spielen im Browser:** https://theschredder.github.io/gotchi-souls/
 
@@ -15,6 +15,6 @@ Du pflegst eine kleine Seele: füttern, spielen, schlafen legen.
 ## Aufbau
 
 - `scenes/main.tscn` – Hauptszene
-- `scripts/main.gd` – Bildschirm mit Werten, Seele und Knöpfen
-- `scripts/pet.gd` – Platzhalter-Grafik der Seele (wird später durch Assets ersetzt)
+- `scripts/main.gd` – Bildschirm mit Werten, Ritter und Knöpfen
+- `scripts/pet.gd` – Ritter-Figur mit Animationen aus `assets/characters/knight.png`
 - `scripts/game_state.gd` – Werte, Zeitablauf, Speichern (Autoload `Game`)

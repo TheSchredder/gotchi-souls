@@ -1,5 +1,5 @@
 extends Node
-## Spielstand der Seele: Werte, Zeitablauf und Speichern.
+## Spielstand des Ritters: Werte, Zeitablauf und Speichern.
 ## Als Autoload "Game" überall erreichbar.
 
 const SAVE_PATH := "user://save.json"
@@ -17,7 +17,7 @@ const SLEEP_MOOD_FACTOR := 0.3
 const MAX_OFFLINE_SECONDS := 12 * 60 * 60
 const AUTOSAVE_SECONDS := 5.0
 
-var pet_name := "Seelchen"
+var pet_name := "Ritter"
 var hunger := 80.0   # 100 = satt, 0 = am Verhungern
 var mood := 80.0
 var energy := 80.0
@@ -109,7 +109,7 @@ func play() -> String:
 	if sleeping:
 		return "Pssst... es schläft."
 	if energy < 10.0:
-		return "Zu müde zum Spielen..."
+		return "Zu müde zum Trainieren..."
 	if hunger < 10.0:
 		return "Ich hab zu viel Hunger!"
 	mood += 20.0
@@ -117,7 +117,7 @@ func play() -> String:
 	hunger -= 5.0
 	_clamp_values()
 	save_game()
-	return "Juhuu!"
+	return "Für dich, mein Gott!"
 
 
 func toggle_sleep() -> String:
@@ -131,7 +131,7 @@ func pet() -> String:
 		return "Zzz..."
 	mood += 2.0
 	_clamp_values()
-	return "Hihi!"
+	return "...danke."
 
 
 func reset() -> void:
@@ -194,7 +194,7 @@ func save_game() -> void:
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		reset()
-		welcome_message = "Hallo! Ich bin %s." % pet_name
+		welcome_message = "Wer... hat mich geweckt?"
 		return
 	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
 	var data = JSON.parse_string(file.get_as_text()) if file else null
@@ -216,7 +216,7 @@ func load_game() -> void:
 		welcome_message = "Da bist du ja wieder!"
 	else:
 		welcome_message = "Hallo!"
-	# Manchmal ist die Seele weitergezogen, während das Spiel zu war.
+	# Manchmal ist der Ritter weitergezogen, während das Spiel zu war.
 	if not Areas.LIST.has(area):
 		area = Areas.random_id()
 	elif randf() < Areas.CHANGE_CHANCE:

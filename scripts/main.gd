@@ -1,5 +1,5 @@
 extends Control
-## Hauptbildschirm: Werte oben, Seele in der Mitte, Knöpfe unten.
+## Hauptbildschirm: Werte oben, Ritter in der Mitte, Knöpfe unten.
 ## Die Oberfläche wird hier im Code gebaut, damit alles an einer Stelle steht.
 
 const PetView := preload("res://scripts/pet.gd")
@@ -103,14 +103,14 @@ func _build_ui() -> void:
 	_add_stat(stats, "mood", "Laune")
 	_add_stat(stats, "energy", "Energie")
 
-	# Seele + Sprechblase
+	# Ritter + Sprechblase
 	var pet_area := Control.new()
 	pet_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(pet_area)
 
 	_pet = PetView.new()
 	_pet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_pet.tapped.connect(func(): _say(Game.pet()))
+	_pet.tapped.connect(func(): _act(Game.pet()))
 	pet_area.add_child(_pet)
 
 	_bubble = Label.new()
@@ -127,7 +127,7 @@ func _build_ui() -> void:
 	buttons.add_theme_constant_override("separation", 18)
 	root.add_child(buttons)
 	_btn_feed = _add_button(buttons, "Füttern", func(): _act(Game.feed()))
-	_btn_play = _add_button(buttons, "Spielen", func(): _act(Game.play()))
+	_btn_play = _add_button(buttons, "Trainieren", _on_play)
 	_btn_sleep = _add_button(buttons, "Schlafen", func(): _act(Game.toggle_sleep()))
 
 
@@ -218,6 +218,16 @@ func _refresh() -> void:
 	_btn_sleep.text = "Aufwecken" if Game.sleeping else "Schlafen"
 	_area_label.text = "Ort: " + Areas.display_name(Game.area)
 	_shade.color.a = lerpf(_shade.color.a, 0.7 if Game.sleeping else 0.35, 0.08)
+
+
+func _on_play() -> void:
+	var mood_before := Game.mood
+	var message := Game.play()
+	if Game.mood > mood_before:
+		_pet.perform(["attack1", "attack2"] as Array[String])
+		_say(message)
+	else:
+		_act(message)
 
 
 func _act(message: String) -> void:
