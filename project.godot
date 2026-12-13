@@ -16,6 +16,7 @@ boot_splash/show_image=false
 
 [autoload]
 
+Notifier="*res://scripts/notifier.gd"
 Game="*res://scripts/game_state.gd"
 
 [display]

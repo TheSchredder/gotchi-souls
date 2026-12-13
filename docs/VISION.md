@@ -36,23 +36,22 @@ Beim Reinschauen findet man ihn in wechselnden Situationen, z.B.:
 - **Tagebuch/Log** „Was ist passiert, während du weg warst“.
 - **Tod & Neubeginn** mit etwas, das man behält (Wissen, Gunst des Gottes, …).
 
-## Gegner, Items & Händler (Assets da, noch nicht umsetzen)
+## Gegner, Items & Händler (umgesetzt, erste Version)
 - **Goblins** tauchen ab und an als Gegner auf (Goblin-Sprite-Sheet vorhanden).
 - **Boss**-Gegner (Sprite-Sheet mit Attack 1–4 und Death vorhanden).
 - Ein Boss **dropt immer ein Item**.
 - **Items**, die der Ritter finden kann (Item-Icon-Sheet vorhanden).
 - Goblins können beim Besiegen **Items fallen lassen**.
 - Manchmal erscheint ein **Händler**, der Items **kauft und verkauft**.
-- Erst umsetzen, wenn valle das Go gibt.
 
-## Weitere Ideen (noch nicht umsetzen)
+## Weitere Ideen (teilweise umgesetzt)
 - **Push-Benachrichtigungen** wie bei einem echten Tamagotchi (z.B. „Dein Ritter ist im Giftsumpf!“).
   - Technik-Notiz: Die Web-Version auf GitHub Pages kann das kaum. Zuverlässig geht das mit
     einer echten Android-App (lokale Benachrichtigungen, geplant aus der Simulation).
 - **Items sind selten.**
 - **Inventar** zum Austauschen von Ausrüstung, aber nur **sehr wenig Platz** zum Aufbewahren.
 
-## Tagesablauf & Gebiete (noch nicht umsetzen)
-- Der Ritter wechselt **1–2 Mal pro Tag** das Gebiet (ersetzt später die jetzige Regel „40 % Chance bei jedem Öffnen“).
+## Tagesablauf & Gebiete (umgesetzt, erste Version)
+- Der Ritter wechselt **1–2 Mal pro Tag** das Gebiet .
 - Jedes Gebiet hat eine **eigene Chance auf Gegner-Begegnungen**.
 - Der **Boss kommt immer am Ende des Tages**, vorerst um **21:00 Uhr** (Ortszeit des Spielers).

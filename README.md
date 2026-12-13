@@ -12,9 +12,21 @@ Du bist ein Gott, der einem gefallenen Ritter neues Leben geschenkt hat. Du pfle
 - Der Spielstand wird im Browser gespeichert. Die Werte sinken auch weiter,
   während das Spiel zu ist (bis zu 12 Stunden werden nachgerechnet).
 
+## Spielablauf
+
+- Der Ritter lebt in Echtzeit weiter, auch wenn das Spiel zu ist (bis zu 24 Stunden werden nachgerechnet).
+- 1–2 Mal pro Tag zieht er in ein anderes Gebiet. Jedes Gebiet hat eine eigene Gefahr (Goblin-Begegnungen).
+- Jeden Tag um 21:00 Uhr kommt der Boss. Er lässt immer ein Item fallen.
+- Items sind selten. Der Rucksack hat nur 4 Plätze, dazu je ein Platz für Waffe und Rüstung.
+- Manchmal taucht ein Händler auf (kaufen und verkaufen).
+- Stirbt der Ritter, kann man ihm ein neues Leben schenken. Rucksack und Ausrüstung sind dann weg, Gold bleibt.
+- Oben rechts gibt es einen **Testmodus**, um Kämpfe, Boss, Gebietswechsel, Händler usw. sofort auszulösen.
+
 ## Aufbau
 
 - `scenes/main.tscn` – Hauptszene
 - `scripts/main.gd` – Bildschirm mit Werten, Ritter und Knöpfen
 - `scripts/pet.gd` – Ritter-Figur mit Animationen aus `assets/characters/knight.png`
-- `scripts/game_state.gd` – Werte, Zeitablauf, Speichern (Autoload `Game`)
+- `scripts/game_state.gd` – Werte, Welt-Simulation, Kämpfe, Inventar, Speichern (Autoload `Game`)
+- `scripts/areas.gd`, `scripts/items.gd`, `scripts/enemies.gd` – Gebiete, Gegenstände, Gegner (hier lassen sich Werte leicht ändern)
+- `scripts/notifier.gd` – Benachrichtigungen (Browser; später Android)
