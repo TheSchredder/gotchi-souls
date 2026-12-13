@@ -42,3 +42,10 @@ Beim Reinschauen findet man ihn in wechselnden Situationen, z.B.:
 - Goblins können beim Besiegen **Items fallen lassen**.
 - Manchmal erscheint ein **Händler**, der Items **kauft und verkauft**.
 - Erst umsetzen, wenn valle das Go gibt.
+
+## Weitere Ideen (noch nicht umsetzen)
+- **Push-Benachrichtigungen** wie bei einem echten Tamagotchi (z.B. „Dein Ritter ist im Giftsumpf!“).
+  - Technik-Notiz: Die Web-Version auf GitHub Pages kann das kaum. Zuverlässig geht das mit
+    einer echten Android-App (lokale Benachrichtigungen, geplant aus der Simulation).
+- **Items sind selten.**
+- **Inventar** zum Austauschen von Ausrüstung, aber nur **sehr wenig Platz** zum Aufbewahren.
