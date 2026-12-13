@@ -51,3 +51,8 @@ Beim Reinschauen findet man ihn in wechselnden Situationen, z.B.:
     einer echten Android-App (lokale Benachrichtigungen, geplant aus der Simulation).
 - **Items sind selten.**
 - **Inventar** zum Austauschen von Ausrüstung, aber nur **sehr wenig Platz** zum Aufbewahren.
+
+## Tagesablauf & Gebiete (noch nicht umsetzen)
+- Der Ritter wechselt **1–2 Mal pro Tag** das Gebiet (ersetzt später die jetzige Regel „40 % Chance bei jedem Öffnen“).
+- Jedes Gebiet hat eine **eigene Chance auf Gegner-Begegnungen**.
+- Der **Boss kommt immer am Ende des Tages**.
